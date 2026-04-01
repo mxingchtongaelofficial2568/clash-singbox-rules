@@ -34,26 +34,41 @@ experimental:
 
 dns:
   servers:
-    - tag: dns_direct
+    - tag: dns_direct_ali
       address: https://dns.alidns.com/dns-query
       detour: 🎯 全球直连
-    - tag: dns_direct_fallback
+
+    - tag: dns_direct_dnspod
       address: https://doh.pub/dns-query
       detour: 🎯 全球直连
+
     - tag: dns_proxy_google
       address: https://dns.google/dns-query
       detour: 🚀 节点选择
+
     - tag: dns_proxy_cf
       address: https://cloudflare-dns.com/dns-query
       detour: 🚀 节点选择
+
+    - tag: dns_proxy_ali_090227
+      address: https://doh.090227.xyz/Ali-query
+      detour: 🚀 节点选择
+
+    - tag: dns_proxy_adg_090227
+      address: https://doh.090227.xyz/AdG-query
+      detour: 🚀 节点选择
+
   rules:
     - rule_set: [private_domain, cn_domain, microsoft_cn_domain, games_cn_domain, steamcdn_domain, fcm]
-      server: dns_direct
+      server: dns_direct_ali
+
     - domain_suffix: [modelscope.cn]
-      server: dns_direct
+      server: dns_direct_ali
+
     - rule_set: [proxy_domain, gfw_domain, youtube_domain, ai_domain, openai_domain, telegram_domain, github_domain, tldproxy]
       server: dns_proxy_google
-  final: dns_direct
+
+  final: dns_direct_ali
   strategy: ipv4_only
   disable_cache: false
   independent_cache: true
@@ -92,134 +107,134 @@ route:
     - tag: banad
       type: remote
       format: binary
-      url: "https://github.com/TG-Twilight/AWAvenue-Ads-Rule/releases/download/sing-box-ruleset/awavenue-ads-rule-set.srs"
-      download_detour: 🎯 全球直连
+      url: "https://raw.githubusercontent.com/TG-Twilight/AWAvenue-Ads-Rule/main/Filters/AWAvenue-Ads-Rule-Singbox.json"
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: private_domain
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/private.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: microsoft_cn_domain
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/microsoft-cn.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: steamcdn_domain
       type: remote
       format: binary
-      url: "https://raw.githubusercontent.com/Lanlan13-14/Rules/refs/heads/main/rules/sing-box/Steam-Domain.srs"
-      download_detour: 🎯 全球直连
+      url: "https://github.com/Lanlan13-14/Rules-singbox/raw/refs/heads/main/Game/Steam.srs"
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: games_cn_domain
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/games-cn.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: telegram_domain
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/telegram.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: telegram_ip
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/telegramip.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: google
       type: remote
       format: binary
-      url: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/sing/geoip-google.srs"
-      download_detour: 🎯 全球直连
+      url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geoip/google.srs"
+      download_detour: Google
       update_interval: "1d"
     - tag: youtube_domain
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/youtube.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: proxy_domain
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/proxy.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: gfw_domain
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/gfw.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: tldproxy
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/tld-proxy.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: Cloudflare_ip
       type: remote
       format: binary
-      url: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/sing/geoip-cloudflare.srs"
-      download_detour: 🎯 全球直连
+      url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geoip/cloudflare.srs"
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: twitter_ip
       type: remote
       format: binary
-      url: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/sing/geoip-twitter.srs"
-      download_detour: 🎯 全球直连
+      url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geoip/twitter.srs"
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: ai_domain
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/ai.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: openai_domain
       type: remote
       format: binary
-      url: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/sing/geo/geosite/openai.srs"
-      download_detour: 🎯 全球直连
+      url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geosite/openai.srs"
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: cn_domain
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/cn.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: private_ip
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/privateip.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: cn_ip
       type: remote
       format: binary
       url: "https://github.com/DustinWin/ruleset_geodata/releases/download/sing-box-ruleset/cnip.srs"
-      download_detour: 🎯 全球直连
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: steamcdn_ip
       type: remote
       format: binary
-      url: "https://raw.githubusercontent.com/Lanlan13-14/Rules/refs/heads/main/rules/sing-box/SteamCDN-IP.srs"
-      download_detour: 🎯 全球直连
+      url: "https://github.com/Lanlan13-14/Rules-singbox/raw/refs/heads/main/rules/SteamCN.srs"
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: fcm
       type: remote
       format: binary
-      url: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/sing/geosite-googlefcm.srs"
-      download_detour: 🎯 全球直连
+      url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geosite/googlefcm.srs"
+      download_detour: 🚀 节点选择
       update_interval: "1d"
     - tag: github_domain
       type: remote
       format: binary
-      url: "https://github.com/MetaCubeX/meta-rules-dat/releases/download/sing/geosite-github.srs"
-      download_detour: 🎯 全球直连
+      url: "https://github.com/MetaCubeX/meta-rules-dat/raw/refs/heads/sing/geo/geosite/github.srs"
+      download_detour: 🚀 节点选择
       update_interval: "1d"
 
   rules:
